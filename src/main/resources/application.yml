@@ -1,0 +1,38 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: flash-sale-order-engine
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/flashsale}
+    username: ${DB_USER:flashsale_user}
+    password: ${DB_PASSWORD:flashsale_password}
+    hikari:
+      maximum-pool-size: 30
+      minimum-idle: 10
+      connection-timeout: 5000
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  sql:
+    init:
+      mode: always
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2000ms
+flashsale:
+  lock:
+    ttl-ms: 5000
+    wait-ms: 3000
+  cache:
+    product-ttl-seconds: 30
+  pricing:
+    velocity-window-seconds: 60
+    max-multiplier: 1.45
