@@ -17,5 +17,3 @@ A high-concurrency backend order provisioning engine built with **Java 17**, **S
 docker compose up -d
 mvn test
 mvn spring-boot:run
-cd ~/flash-sale-order-engine
-docker compose up -d && docker ps
